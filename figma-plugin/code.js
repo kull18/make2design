@@ -146,6 +146,8 @@ function effectsOf(n) {
     });
   });
   if (n.backgroundBlur) fx.push({ type: "BACKGROUND_BLUR", radius: n.backgroundBlur, visible: true });
+  // CSS blur(r) usa r como desviación estándar; el radio de Figma equivale aprox. al doble
+  if (n.layerBlur) fx.push({ type: "LAYER_BLUR", radius: n.layerBlur * 2, visible: true });
   return fx;
 }
 
