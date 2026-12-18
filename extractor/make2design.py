@@ -32,6 +32,10 @@ except ImportError:  # pragma: no cover
     Image = None
 
 HERE = Path(__file__).resolve().parent
+# Permite los imports locales (textvec, explore) tanto con `python make2design.py` como instalado con pip
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 WALKER_JS = (HERE / "walker.js").read_text(encoding="utf-8")
 FIGMA_MAX_IMAGE = 4096          # límite de figma.createImage
 REFERENCE_TILE = 4000           # alto máximo de cada tira de la captura de referencia
