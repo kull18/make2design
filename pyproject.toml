@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "make2design"
+version = "1.0.0"
+description = "Convierte apps de Figma Make (o cualquier web) en archivos de Figma Design: una página por pantalla, con pestañas y modales"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Kull18" }]
+requires-python = ">=3.10"
+keywords = ["figma", "figma-make", "design", "playwright", "html-to-figma"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = [
+  "playwright>=1.45",
+  "Pillow>=10.0",
+  "fonttools>=4.40",
+  "uharfbuzz>=0.39",
+]
+
+[project.scripts]
+# Crea el comando `make2design` que ejecuta main() del extractor
+make2design = "make2design.make2design:main"
+
+[tool.setuptools]
+# La carpeta extractor/ se instala como el paquete `make2design`
+packages = ["make2design"]
+package-dir = { "make2design" = "extractor" }
+include-package-data = true
+
+[tool.setuptools.package-data]
+# Archivos que no son .py pero el programa necesita
+make2design = ["walker.js", "pages.example.json", "fonts/*.ttf", "fonts/licenses/*"]
