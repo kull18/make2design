@@ -22,13 +22,17 @@ npm run dev        # normalmente queda en http://localhost:5173
 
 También funciona con la URL publicada de tu Make, si es pública.
 
-## 2. Instalar el extractor
+
+Desde la carpeta raíz del proyecto (donde está `pyproject.toml`):
 
 ```bash
-cd extractor
-pip install -r requirements.txt
+pip install .
 playwright install chromium
 ```
+
+Con esto queda el comando `make2design` disponible desde cualquier carpeta. En los pasos siguientes, donde dice `python make2design.py` puedes escribir solo `make2design`.
+
+> Sin instalar también funciona: `cd extractor && pip install -r requirements.txt && python make2design.py …`
 
 ## 3. Saber cómo se navega tu app
 
