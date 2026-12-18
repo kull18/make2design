@@ -8,8 +8,14 @@ venv/
 env/
 ENV/
 
-# Output files
+# Archivos que genera pip install
+build/
+*.egg-info/
+
+# Salidas de la herramienta (pueden pesar varios MB)
 design.json
+*.design.json
+pages.full.json
 
 # Node
 node_modules/
